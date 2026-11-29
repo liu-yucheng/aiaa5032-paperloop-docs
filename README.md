@@ -12,11 +12,20 @@ A backward pass runs stage 7, self-evolution, and writes the next configuration 
 The plugin allows 1080 seconds for a forward, validation, or test pass, and 180 seconds for a
 backward pass.
 Each stage has one soft time limit and one hard time limit of twice the soft limit.
+Every limit describes one machine profile of 15 milliseconds of network latency and 200 tokens per
+second, and the plugin scales each limit by the measured speed of the session.
+The plugin prepares one shared Python runtime at `<session>/runtime/` before the pass clock starts,
+and every code directory of the paper sub-workspace uses that runtime.
 All subagents keep temporary files in dot-basename directories and delete them before a stage returns.
 The Coder subagent writes Python, C, C++, R, MATLAB, Fortran, TypeScript, JavaScript, or SQL.
 It refactors the reusable parts into a library under `code/source/` and generates a documentation
 website under `code/docs/`.
-The plugin scores the run with TCR, HIB, DCC, and token cost efficiency, then proposes a new configuration for the next session.
+The plugin scores the run with TCR, HIB, DCC, and token cost efficiency.
+Each loss record also states what the run learned: the capability vector of the five quality
+aspects, the paired change against the reference parameters version, the shrinkage of a small
+sample, the measured noise floor of one reading, and one verdict among `provisional`, `no-change`,
+`stable-improvement`, and `stable-regression`.
+The plugin then proposes a new configuration for the next session.
 This repository is an implementation of AIAA5032 (taught at HKUST (GZ) in the Fall 2026-2027 semester)
 course project PaperLoop.
 View the documentation [at this link](https://github.com/liu-yucheng/aiaa5032-paperloop-docs).
