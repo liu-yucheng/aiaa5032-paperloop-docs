@@ -6,9 +6,9 @@ A DeepSeek Harness plugin for autonomous paper reproduction, critical analysis, 
 
 PaperLoop takes one paper PDF and a public code repository.
 It reproduces the computational result of that paper and writes two critical reports.
-A forward pass runs six stages through five isolated subagents: runtime setup, reproduction code,
-reproduction report, innovation code, innovation report, and self-evaluation.
-A backward pass runs stage 7, self-evolution, and writes the next configuration revision.
+A forward pass runs seven stages through five isolated subagents: runtime setup, reproduction code,
+reproduction report, exploration code, innovation code, innovation report, and self-evaluation.
+A backward pass runs stage 8, self-evolution, and writes the next configuration revision.
 The plugin allows 1080 seconds for a forward, validation, or test pass, and 180 seconds for a
 backward pass.
 Each stage has one soft time limit and one hard time limit of twice the soft limit.
@@ -47,12 +47,29 @@ AI agents develop and maintain this repository. [`AGENTS.md`](./AGENTS.md) holds
 the binding instructions for every agent that touches this repository.
 Each agent must follow these style guides:
 
-- [`natural_language_styles`](./docs/natural_language_styles.html)
-- [`python_code_styles`](./docs/python_code_styles.html)
-- [`typescript_code_styles`](./docs/typescript_code_styles.html)
+- [Natural language styles](./docs/regulations/natural-language.html)
+- [Code styles](./docs/regulations/code.html)
+- [Font regulation](./docs/regulations/fonts.html)
 
 The team does not recommend Anthropic AI models or software for work on this
 repository. This is a recommendation, not a technical restriction.
+
+## Documentation site
+
+The site holds six top-level pages:
+
+- [Overview](./docs/index.html): the loop, the four quantities, and the quick start.
+- [Changelogs](./docs/changelog.html): one entry per plugin version.
+- [Learning Framework](./docs/learning.html): the loss, the time limits, and the shared runtime.
+- [Subagent Contract](./docs/contract.html): the workspace, the stages, the results, and the app data.
+- [Regulations](./docs/regulations.html): the two style guides and the font regulation.
+- [API Documentations](./docs/api.html): the generated module, class, and function pages.
+
+A top-level page shows the home icon and every top-level page in the top toolbar.
+A deeper page shows the upper-level icon and its neighbors in the same branch.
+Every page holds an English section and a Chinese section, and the top toolbar switches between
+them.
+The search icon opens one index over every page and every heading.
 
 ## Usage
 
