@@ -60,8 +60,10 @@ The site holds six top-level pages:
 
 - [Overview](./docs/index.html): the loop, the four quantities, and the quick start.
 - [Changelogs](./docs/changelog.html): one entry per plugin version.
-- [Learning Framework](./docs/learning.html): the loss, the time limits, and the shared runtime.
-- [Subagent Contract](./docs/contract.html): the workspace, the stages, the results, and the app data.
+- [Learning Framework](./docs/learning.html): the three loss levels, the constitution, the time
+  limits, and the shared runtime.
+- [Subagent Contract](./docs/contract.html): the workspace, the stages, the results, the app data,
+  and the [constitution](./docs/contract/constitution.html) of each subagent.
 - [Regulations](./docs/regulations.html): the two style guides and the font regulation.
 - [API Documentations](./docs/api.html): the generated module, class, and function pages.
   The tree under `./docs/api/zh/` holds the same pages with a Chinese interface, a Chinese note on each page, and a language link in both directions.
