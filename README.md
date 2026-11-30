@@ -25,6 +25,8 @@ Each loss record also states what the run learned: the capability vector of the 
 aspects, the paired change against the reference parameters version, the shrinkage of a small
 sample, the measured noise floor of one reading, and one verdict among `provisional`, `no-change`,
 `stable-improvement`, and `stable-regression`.
+The plugin holds three levels of one continuous loss, so a level-3 aspect moves with one byte,
+one line, or one file, and no level uses a whole-number score or a true-or-false switch.
 The plugin then proposes a new configuration for the next session.
 This repository is an implementation of AIAA5032 (taught at HKUST (GZ) in the Fall 2026-2027 semester)
 course project PaperLoop.
