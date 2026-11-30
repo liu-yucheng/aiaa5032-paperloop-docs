@@ -68,6 +68,10 @@ The site holds six top-level pages:
 - [API Documentations](./docs/api.html): the generated module, class, and function pages.
   The tree under `./docs/api/zh/` holds the same pages with a Chinese interface, a Chinese note on each page, and a language link in both directions.
 
+The default app data holds `evals/{pending,applied,validated,tested}/` and the same four names
+below `evolutions/`, each with one `__placeholder__` file, so the ledger tree is present before the
+first pass writes a session.
+
 A top-level page shows the home icon and every top-level page in the top toolbar.
 A deeper page shows the upper-level icon and its neighbors in the same branch.
 Every page holds an English section and a Chinese section, and the top toolbar switches between
