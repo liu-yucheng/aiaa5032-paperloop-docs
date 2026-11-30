@@ -64,6 +64,7 @@ The site holds six top-level pages:
 - [Subagent Contract](./docs/contract.html): the workspace, the stages, the results, and the app data.
 - [Regulations](./docs/regulations.html): the two style guides and the font regulation.
 - [API Documentations](./docs/api.html): the generated module, class, and function pages.
+  The tree under `./docs/api/zh/` holds the same pages with a Chinese interface, a Chinese note on each page, and a language link in both directions.
 
 A top-level page shows the home icon and every top-level page in the top toolbar.
 A deeper page shows the upper-level icon and its neighbors in the same branch.
