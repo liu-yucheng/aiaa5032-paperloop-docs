@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo-lockup.svg" alt="PaperLoop" width="260" />
+  <img src="docs-src/logo-lockup.svg" alt="PaperLoop" width="260" />
 </p>
 
 # aiaa5032-paperloop
@@ -159,7 +159,9 @@ them.
 - `npm test` builds the package and runs the tests.
 - `npm run docs` regenerates the documentation.
 - `npm run recompute` measures the stored sessions again from their artifacts and writes the
-  corrected loss records. The flag `--dry-run` reports the change and writes nothing.
+  corrected loss records. The flag `--dry-run` reports the change and writes nothing. The flag
+  `--workspace-root` names the workspace of a delivered app-data copy, and the flag `--aspects`
+  names the aspects to measure again.
 
 ## The PaperLoop Team
 
