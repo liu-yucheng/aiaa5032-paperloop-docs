@@ -31,8 +31,405 @@
       <h1>🗓️ <span lang="en">Changelogs</span><span lang="zh">更新日志</span></h1>
 <section lang="en">
   <p class="lede">
-    🗓️ One entry per version. The dates follow the Git tags. The current release is <span class="tag tag--ok">0.20.3</span>.
+    🗓️ One entry per version. The dates follow the Git tags. The current release is <span class="tag tag--ok">0.24.4</span>.
   </p>
+
+  <h2 id="0-24-4-6-december-2026">0.24.4 · 6 December 2026</h2>
+  <p>
+    Extends the recalculation so that it reads a delivered session. A delivered app-data directory
+    names the workspace of another machine, and the delivery prunes an artifact that a fresh
+    reading would count as zero. The recalculation now resolves the workspace of the copy, and it
+    corrects only the aspects that the release repairs.
+  </p>
+  <ul>
+    <li>🧭 <span class="term">Resolved workspace</span> — the recalculation tries the option
+      <code>--workspace-root</code>, the recorded path, the recorded path relative to the app-data
+      directory, and a search below that directory and its parents. A session without a workspace
+      is reported with status <code>no-workspace</code>, and the run writes no record for it.</li>
+    <li>🛡️ <span class="term">Kept reading</span> — a recalculation corrects
+      <code>code_library</code>, <code>code_docs</code>, <code>runtime_minimal_run</code>,
+      <code>research_probes</code>, and <code>evolution_revision</code>, and keeps every other
+      stored reading. A delivery that prunes an environment directory therefore keeps the stored
+      <code>runtime_environment</code> quality instead of measuring zero.</li>
+    <li>🧮 <span class="term">Chosen set</span> — the option <code>--aspects</code> names another
+      set of aspects to correct.</li>
+  </ul>
+
+  <h2 id="0-24-3-6-december-2026">0.24.3 · 6 December 2026</h2>
+  <p>
+    Repairs four measurements of the loss. A correct artifact now receives its true quality, so a
+    measured loss moves for the reason that the record states. The design of the agentic system
+    does not change, and the loss gains no new item.
+  </p>
+  <ul>
+    <li>📂 <span class="term">Library below a package</span> — <code>code_library</code> and
+      <code>code_docs</code> scan <code>source/</code> and <code>docs/</code> below each code task,
+      so a library that sits in a package counts. Before the repair a package directory one level
+      down was invisible, and the aspect measured zero for every session that wrote a package.</li>
+    <li>🧾 <span class="term">One run record</span> — <code>runtime_minimal_run</code> accepts one
+      flat run record and counts it as one run. Before the repair only a list or a
+      <code>runs</code> array counted, so a complete record of the minimal run measured zero.</li>
+    <li>🔎 <span class="term">Nested probe output</span> — <code>research_probes</code> reads the
+      files below <code>outputs/</code> at any depth. Before the repair the aspect counted the
+      scale directory as one entry and read no bytes.</li>
+    <li>🪜 <span class="term">Revision above the seed</span> — <code>evolution_revision</code>
+      measures the distance of the read-write tree from the seed version instead of the distance
+      from the session start, which was always zero. The aspect moves 0.5 to 0.75 to 1.0 as the
+      tree gains a version.</li>
+    <li>♻️ <span class="term">Recalculation</span> — <code>npm run recompute</code> measures a
+      stored session again from its artifacts, writes <code>measurementRevision</code>, keeps the
+      short-run reading, refreshes the training loss of the checkpoint, and reads only the
+      parameters versions that existed when the record was written.</li>
+    <li>🏷️ <span class="term">Reported version</span> — the plugin reports the release version,
+      and a record states the release that measured it.</li>
+  </ul>
+
+  <h2 id="0-24-2-4-december-2026">0.24.2 · 4 December 2026</h2>
+  <p>
+    Removes every hard time limit. A subagent may run as long as it needs to, and a human
+    interrupts a subagent that runs for too long. The design of the agentic system does not
+    change, and the loss gains no new item.
+  </p>
+  <ul>
+    <li>✋ <span class="term">No hard limit</span> — the plugin never stops a stage at a clock,
+      so a stage keeps its result however long it needs. The former hard limit of twice the soft
+      limit becomes the one reference limit of the stage.</li>
+    <li>📈 <span class="term">Doubled defaults</span> — each shipped default is the former hard
+      limit: <code>runtime_setup 240 s</code>, <code>reproduction_code 360 s</code>,
+      <code>reproduction_report 180 s</code>, <code>exploration_code 150 s</code>,
+      <code>innovation_code 300 s</code>, <code>innovation_report 150 s</code>,
+      <code>self_eval 180 s</code>, <code>self_evolve 120 s</code>.</li>
+    <li>🕒 <span class="term">Reference pass clock</span> — 1080 s for a forward, validation,
+      or test pass and 180 s for a backward pass survive as reference figures. No pass ends at its
+      clock, and the settings page shows the figures without a fit check.</li>
+    <li>📝 <span class="term">Overrun only</span> — the plugin records one time-limit event when
+      a stage finishes after its reference limit. The event always carries
+      <code>outcome: kept</code>, and the scorecard holds <code>soft_limit_overruns</code> without
+      <code>hard_limit_stops</code>.</li>
+    <li>🔁 <span class="term">Retry from a result</span> — a stage still retries at most twice,
+      and every retry now comes from a failed result or a network failure, never from the clock.</li>
+    <li>🧾 <span class="term">Recorded history</span> — an older record that holds
+      <code>hardSeconds</code> and <code>outcome: stopped</code> still loads, and the plugin reads it
+      as a kept overrun.</li>
+  </ul>
+
+  <h2 id="0-24-1-3-december-2026">0.24.1 · 3 December 2026</h2>
+  <p>
+    Repairs six handoff defects that a cross-module review of 0.24.0 found. The design of the
+    agentic system does not change, and every repair is measured by one test.
+  </p>
+  <ul>
+    <li>🧾 <span class="term">Rubric path</span> — the recorded path now starts at
+      <code>original/rubrics/&lt;name&gt;.json</code>, so a later pass finds the copy that the first
+      attempt made. A record that omits the directory still resolves, because the reader falls back
+      to the copy.</li>
+    <li>📚 <span class="term">Rubric on every pass</span> — <code>feedback</code> and
+      <code>backward</code> read the stored reference too, so a resumed evaluation, a feedback pass,
+      and a backward pass judge the same rubric as the forward pass.</li>
+    <li>🧮 <span class="term">JSONC measures</span> — the maturity reader parses comments, so a
+      grown <code>prompts.json</code> counts its statements and a changed <code>config.json</code>
+      counts its items. The reader no longer reports zero for a legal file.</li>
+    <li>🪟 <span class="term">Windows path in the boundary scan</span> — an unquoted assignment such
+      as <code>set VIRTUAL_ENV=C:\Program Files\venv</code> is read to the end of the statement, so
+      the scan no longer truncates a legal path and reports a path that no file names.</li>
+    <li>🐚 <span class="term">Git Bash environment</span> — the <code>.sh</code> activation script
+      puts <code>$VIRTUAL_ENV/Scripts</code> on <code>PATH</code> beside <code>bin</code>, so a
+      Windows environment wins over a global interpreter.</li>
+    <li>🚪 <span class="term">Two stricter gates</span> — a run record with a non-zero
+      <code>exitCode</code> fails the code-stage gate, and the runtime requirement names
+      <code>runtime/pyproject.toml</code> instead of the original code root.</li>
+  </ul>
+
+  <h2 id="0-24-0-3-december-2026">0.24.0 · 3 December 2026</h2>
+  <p>
+    Accepts an optional canonical rubric beside each paper. A rubric is a reference for the pass and
+    never an authority over it, and the criteria that only the foundation model can judge stay out of
+    every subagent prompt.
+  </p>
+  <ul>
+    <li>🧾 <span class="term">Paired grammar</span> — <code>/paperloop_forward --paper=&lt;pdf&gt;
+      [--rubrics=&lt;json&gt;]</code> repeats the pair for each paper, and
+      <code>/paperloop_validate</code> and <code>/paperloop_test</code> read the same grammar. A bare
+      path is still a paper without a rubric, and the three tools gained a <code>rubrics</code> list
+      that pairs with <code>papers</code> by position.</li>
+    <li>🗂️ <span class="term">Session copy</span> — the plugin copies the file to
+      <code>original/rubrics/&lt;name&gt;.json</code> inside the paper sub-workspace and records the
+      relative path in <code>input.json</code>, in the tool result, and in a resumed session.</li>
+    <li>🎯 <span class="term">Stage scope</span> — a stage prompt lists the criteria of its own task
+      and the evidence that the task expects. An evaluation stage lists every remaining criterion.</li>
+    <li>🚫 <span class="term">Result criteria excluded</span> — a <code>Result Analysis</code>
+      benchmark criterion asks whether the reproduced result is correct. The plugin counts it, names
+      the exclusion in the prompt, and never hands the criterion to a subagent.</li>
+    <li>🪶 <span class="term">Not an authority</span> — the prompt states that the rubric is a
+      reference, that it scores nothing, and that no subagent may report a score for result
+      correctness, so the optimistic assumption of 0.22.0 still holds.</li>
+  </ul>
+
+  <h2 id="0-23-0-3-december-2026">0.23.0 · 3 December 2026</h2>
+
+  <p>
+
+    Makes the evaluation record a measured artefact and adds an opt-in one-shot policy for the two
+
+    evaluation stages. The default behaviour of the agentic system does not change.
+
+  </p>
+
+  <ul>
+
+    <li>📐 <span class="term">Task-scoped parity</span> — the JSON and Markdown records are compared
+
+      per task with a numeric reader that skips code fences and HTML comments, so <code>5/5</code>
+
+      and <code>5 / 5</code> agree while a score of another task no longer satisfies the check.</li>
+
+    <li>🧭 <span class="term">Evidence resolver</span> — the native audit of the Evaluator reads the
+
+      declared <code>quality</code> field and resolves an evidence path with the same resolver as the
+
+      validation gate, so a real evidence file counts and a wrong key no longer hides coverage.</li>
+
+    <li>🎯 <span class="term">Opt-in one-shot policy</span> — <code>evaluatorOneShotEnabled: true</code>
+
+      adds the policy of <code>self_eval</code> and <code>self_evolve</code> only. The flag defaults to
+
+      false, and the maturity measures and the read-only weight schedule stay as they were.</li>
+
+    <li>🧾 <span class="term">Update record</span> — after an accepted backward pass the plugin writes
+
+      <code>prompt-updates.json</code> beside <code>evals.json</code> and records the parent version,
+
+      the accepted version, the proposal count, and the statements that each subagent really gained.</li>
+
+    <li>🩺 <span class="term">Honest zero</span> — a keep revision records zero additions, and an
+
+      altered earlier statement rejects the record, so a version number can never pass for growth.</li>
+
+  </ul>
+
+
+
+  <h2 id="0-22-2-3-december-2026">0.22.2 · 3 December 2026</h2>
+
+  <p>
+
+    States the output schema of a split session. The forward, validation, and test tools declared
+
+    each session as an open object, so the host could not check one field of the record.
+
+  </p>
+
+  <ul>
+
+    <li>🧾 <span class="term">One declared shape</span> — a session declares its paper, identity,
+
+      workspace, status, two directories, the loss, the stages, the summary, and the error. A stage
+
+      declares its identifier, its status, and its summary.</li>
+
+    <li>🔒 <span class="term">No undeclared field</span> — the schema fixes the shape, so a field that
+
+      the builder forgets fails a test instead of reaching a reader that cannot name it.</li>
+
+    <li>🧪 <span class="term">Two tests</span> — one test runs the three split tools and validates each
+
+      real record against the declared schema, and one test proves that an undeclared session field,
+
+      an undeclared stage field, and a text loss are each rejected.</li>
+
+  </ul>
+
+
+
+  <h2 id="0-22-1-3-december-2026">0.22.1 · 3 December 2026</h2>
+
+  <p>
+
+    Accepts every stage that a task owns in the Evaluator record. Task 3 owns both the
+
+    reproduction report and the exploration code, and the check accepted only the first one.
+
+  </p>
+
+  <ul>
+
+    <li>🧾 <span class="term">One stage per task</span> — a task entry names any stage of its own
+
+      task. A stage of another task stays rejected, and the message names the stages that the task
+
+      owns.</li>
+
+    <li>📕 <span class="term">One rule</span> — the record rule no longer lists a
+
+      <code>metrics</code> object, which the loss stopped reading in 0.22.0.</li>
+
+  </ul>
+
+
+
+  <h2 id="0-22-0-3-december-2026">0.22.0 · 3 December 2026</h2>
+
+  <p>
+
+    Removes every foundation-model component from the loss and gives each subagent a short-run loss
+
+    that pays for growth. A one-shot or a few-shot split now has a reason to grow a prompt and to
+
+    adjust a configuration.
+
+  </p>
+
+
+
+  <h3 id="the-optimistic-assumption">🧾 The optimistic assumption</h3>
+
+  <ul>
+
+    <li>🙅 <span class="term">No model verdict</span> — the loss holds no task completion rate, no
+
+      human intervention burden, and no delegation completion cost. A model that grades a model
+
+      recurses, and the recursion ends when the loop stops grading the model.</li>
+
+    <li>✅ <span class="term">A reliable model</span> — the loop assumes that the chosen foundation
+
+      model is reliable. It measures the agentic system from the files that the plugin owns.</li>
+
+  </ul>
+
+
+
+  <h3 id="the-short-run-loss">🌱 The short-run loss</h3>
+
+  <ul>
+
+    <li>🌱 <span class="term">Two aspects</span> — <code>prompt_maturity</code> counts the appends and
+
+      the bytes of the prompt of a subagent; <code>configs_maturity</code> counts the versions and the
+
+      changed items of <code>configs_rw</code>. Each aspect is <code>1 − maturity</code>, from
+
+      <code>0</code> to <code>1</code>.</li>
+
+    <li>⚖️ <span class="term">One blend</span> —
+
+      <code>L2 = w · short + (1 − w) · long</code>. The weight starts at <code>0.95</code>, falls by
+
+      <code>0.90</code> after each shot, and stops at a floor of <code>0.50</code>. The floor, the
+
+      ceiling, the initial value, the decay, and the two aspect weights live in the read tree of each
+
+      subagent's constitution.</li>
+
+    <li>📉 <span class="term">A smaller step</span> — <code>lossWeightMaxStep</code> falls to
+
+      <code>0.05</code>, <code>levelOneMaxStep</code> falls to <code>0.025</code>, and every sampling
+
+      step halves, so a reward for growth cannot buy a large change in one version.</li>
+
+    <li>🧪 <span class="term">A simulation</span> — <code>node scripts/loss-simulation.mjs</code>
+
+      compares the two definitions. The short-run blend pays <code>0.158</code> for one growth in a
+
+      one-shot split where the long-run loss pays <code>0</code>, and it raises the noise ratio of a
+
+      three-shot trajectory from <code>1.58</code> to <code>11.64</code>.</li>
+
+  </ul>
+
+
+
+  <h3 id="the-dashboard">📊 The dashboard</h3>
+
+  <ul>
+
+    <li>📈 <span class="term">Learning progress</span> — the levels panel shows the short-run loss, the
+
+      weight in force, and the long-run loss of each subagent, and the level-1 row shows the shot
+
+      that the split reached.</li>
+
+    <li>🎯 <span class="term">Two targets</span> — the scorecard reads <code>prompt_maturity</code> and
+
+      <code>configs_maturity</code> against <code>maturityTarget</code>.</li>
+
+  </ul>
+
+
+
+  <h2 id="0-21-0-3-december-2026">0.21.0 · 3 December 2026</h2>
+  <p>
+    Gives the Researcher an autonomous learning loop that measures one short comparison per exploration
+    round, archives one bounded evidence tree, and keeps a new prompt rule only when that rule repairs a
+    recorded miss on the same evidence.
+  </p>
+
+  <h3 id="the-measured-comparison">🔬 The measured comparison</h3>
+  <ul>
+    <li>📏 <span class="term">One handoff</span> — the Coder writes
+      <code>outputs/minimal/metrics.json</code> with <code>primary_metric</code>,
+      <code>primary_value</code>, <code>lower_is_better</code>, <code>scale</code>,
+      <code>steps</code>, and <code>seed</code>, so a comparison reads two records instead of two
+      prose claims.</li>
+    <li>🧮 <span class="term">A host instrument</span> — <code>assessResearchComparison</code>
+      derives the expected outcome from the two records. An abstention is correct when the control is
+      absent, and an unsupported record stays unmeasured.</li>
+    <li>🗂️ <span class="term">Four rounds</span> — <code>researcher-learning/round_&lt;n&gt;.json</code>
+      records the statement identities, the source paths, the archived tree, and the input digest of
+      round 0 to round 3.</li>
+  </ul>
+
+  <h3 id="the-evidence-tree">🌳 The evidence tree</h3>
+  <ul>
+    <li>✅ <span class="term">Bounded shape</span> — the reproduction report embeds one inert
+      <code>application/json</code> tree of at most 40 nodes and depth 3, and the plugin validates it
+      without running the report script.</li>
+    <li>🧭 <span class="term">Retained preorder</span> — only a node that states a hypothesis and a
+      controlled experiment becomes a direction, and the queue keeps the sibling order.</li>
+  </ul>
+
+  <h3 id="the-trial">🔁 The trial</h3>
+  <ul>
+    <li>🧪 <span class="term">Paired replay</span> — the trial replays the active rules on the captured
+      rounds, asks the Evolver for at most two evidence-linked rules, and keeps one rule only when a
+      paired failure is repaired and no passing check regresses.</li>
+    <li>🔒 <span class="term">No reward walk</span> — a running trial is coalesced per session version,
+      and a completed trial with the same evidence is reused without a new model call.</li>
+    <li>📝 <span class="term">One appended rule</span> — an accepted rule reaches
+      <code>configs_rw/v&lt;N+1&gt;/researcher/prompts.json</code> only when the constitution allows
+      one more statement.</li>
+    <li>⏱️ <span class="term">Train only</span> — a validation pass and a test pass write no trial and
+      no revision.</li>
+  </ul>
+
+  <h3 id="the-reading">📊 The reading</h3>
+  <ul>
+    <li>🎯 <span class="term">One more metric</span> — <code>research_verified_comparison_rate</code>
+      joins the scorecard and the dashboard, and the paired comparison is keyed by the recorded input
+      digests.</li>
+    <li>🖥️ <span class="term">Four artifacts</span> — the session panel lists the learning report, the
+      trial, the prompt revision, and each recorded round.</li>
+    <li>⚡ <span class="term">One shortcut</span> — <code>/paperloop_train</code> runs a forward pass
+      and its own backward pass for each paper, in the order that the caller supplies.</li>
+  </ul>
+
+  <h2 id="0-20-4-30-november-2026">0.20.4 · 30 November 2026</h2>
+  <p>
+    Moves the style guides into the tracked <code>__styles__/</code> directory, makes the agent instructions enforce them, and states the model and tool policy.
+  </p>
+
+  <h3 id="the-style-sources">🈯 The style sources</h3>
+  <ul>
+    <li>📁 <span class="term">One home</span> — the English guides are <code>__styles__/natural-language-styles.md</code> and <code>__styles__/code-styles.md</code>, and the Chinese guides are in <code>__styles__/zh/</code>.</li>
+    <li>📦 <span class="term">Tracked in a clone</span> — the guides no longer live in the development-only <code>.refs/</code> directory, so a clone holds them.</li>
+    <li>🔁 <span class="term">One render path</span> — the documentation build reads both languages from <code>__styles__/</code>.</li>
+  </ul>
+
+  <h3 id="agent-instructions">🤖 Agent instructions</h3>
+  <ul>
+    <li>📜 <span class="term">Mandatory guides</span> — <code>AGENTS.md</code> and <code>CLAUDE.md</code> state the two style guides and require every agent and reviewer to apply them.</li>
+    <li>🛑 <span class="term">Model and tool policy</span> — the PaperLoop Team does not like Anthropic as an AI business and does not recommend Claude or Claude Code for this repository.</li>
+  </ul>
 
   <h2 id="0-20-3-30-november-2026">0.20.3 · 30 November 2026</h2>
   <p>
@@ -274,7 +671,328 @@
 </section>
 
 <section lang="zh">
-  <p class="lede">🗓️ 每个版本一条记录。日期取自 Git 标签。当前版本为 <span class="tag tag--ok">0.20.3</span>。</p>
+  <p class="lede">🗓️ 每个版本一条记录。日期取自 Git 标签。当前版本为 <span class="tag tag--ok">0.24.4</span>。</p>
+
+  <h2 id="zh-0-24-4-2026-年-12-月-6-日">0.24.4 · 2026 年 12 月 6 日</h2>
+  <p>
+    扩展重算，使其能读取交付的会话。交付的 app-data 目录写的是另一台机器上的工作区，而交付会
+    裁掉某些产物，重新读取会把它计为 0。重算现在解析交付副本的工作区，并只修正本版本修复的
+    项目。
+  </p>
+  <ul>
+    <li>🧭 <span class="term">解析工作区</span> —— 重算依次尝试选项 <code>--workspace-root</code>
+      、记录中的路径、该路径相对 app-data 目录的解析结果，以及在该目录及其父目录下的搜索。
+      没有工作区的会话以状态 <code>no-workspace</code> 报告，本次运行不为它写任何记录。</li>
+    <li>🛡️ <span class="term">保留原有读数</span> —— 重算修正 <code>code_library</code>、
+      <code>code_docs</code>、<code>runtime_minimal_run</code>、<code>research_probes</code> 与
+      <code>evolution_revision</code>，其余已存读数保持不变。若交付裁掉了环境目录，
+      <code>runtime_environment</code> 仍保留原有分数，而不是度量为 0。</li>
+    <li>🧮 <span class="term">自选项目集</span> —— 选项 <code>--aspects</code> 指定另一组要修正
+      的项目。</li>
+  </ul>
+
+  <h2 id="zh-0-24-3-2026-年-12-月-6-日">0.24.3 · 2026 年 12 月 6 日</h2>
+  <p>
+    修复损失的四处度量。正确的产物现在得到它真实的分数，因此损失只按记录写明的理由变化。
+    智能体系统的设计不变，损失也不新增项目。
+  </p>
+  <ul>
+    <li>📂 <span class="term">包内的库</span> —— <code>code_library</code> 与
+      <code>code_docs</code> 递归扫描每个代码任务下的 <code>source/</code> 与 <code>docs/</code>
+      ，因此放在包里的库也计入。修复前下一层的包目录不可见，凡是写出包的会话该分数都是 0。</li>
+    <li>🧾 <span class="term">一条运行记录</span> —— <code>runtime_minimal_run</code> 接受一条扁平
+      运行记录，并计作一次运行。修复前只有列表或 <code>runs</code> 数组计入，完整的最小运行记录
+      也因此度量为 0。</li>
+    <li>🔎 <span class="term">嵌套的探针产物</span> —— <code>research_probes</code> 读取
+      <code>outputs/</code> 下任意深度的文件。修复前它把尺度目录当作一个条目，读到的字节为 0。</li>
+    <li>🪜 <span class="term">高出种子的修订</span> —— <code>evolution_revision</code> 度量读写树
+      距种子版本的距离，而不是距会话起点的距离（后者恒为 0）。随着版本增加，该值从 0.5 升到
+      0.75 再到 1.0。</li>
+    <li>♻️ <span class="term">重算</span> —— <code>npm run recompute</code> 按产物重新度量已存会话，
+      写入 <code>measurementRevision</code>，保留短程读数，刷新检查点的训练损失，并且只读取
+      记录写入时已存在的参数版本。</li>
+    <li>🏷️ <span class="term">报告的版本</span> —— 插件报告发布版本，记录写明度量它的版本。</li>
+  </ul>
+
+  <h2 id="zh-0-24-2-2026-年-12-月-4-日">0.24.2 · 2026 年 12 月 4 日</h2>
+  <p>
+    取消全部硬性时间限制。子代理可以运行多久都行，运行过久的子代理由人工中断。智能体系统的设计不变，损失也不新增项目。
+  </p>
+  <ul>
+    <li>✋ <span class="term">无硬限制</span> —— 插件不再在时钟处停止阶段，阶段无论多久都保留结果。原先为软限制两倍的硬限制成为该阶段的唯一参考限制。</li>
+    <li>📈 <span class="term">默认值翻倍</span> —— 每个出厂默认就是原先的硬限制：<code>runtime_setup 240 s</code>、<code>reproduction_code 360 s</code>、<code>reproduction_report 180 s</code>、<code>exploration_code 150 s</code>、<code>innovation_code 300 s</code>、<code>innovation_report 150 s</code>、<code>self_eval 180 s</code>、<code>self_evolve 120 s</code>。</li>
+    <li>🕒 <span class="term">参考整轮时钟</span> —— 前向、验证、测试各 1080 s，反向 180 s，作为参考数值保留。没有任何一轮在时钟处结束，设置页展示这些数值且不再检查是否超出。</li>
+    <li>📝 <span class="term">仅记超时</span> —— 阶段超过参考限制后完成时，插件记一条时间限制事件，事件始终为 <code>outcome: kept</code>；评分卡保留 <code>soft_limit_overruns</code>，取消 <code>hard_limit_stops</code>。</li>
+    <li>🔁 <span class="term">重试来自结果</span> —— 阶段仍最多重试两次，但每次重试都来自失败的结果或网络故障，不再来自时钟。</li>
+    <li>🧾 <span class="term">历史记录可读</span> —— 含 <code>hardSeconds</code> 与 <code>outcome: stopped</code> 的旧记录仍能加载，插件把它读作一次保留的超时。</li>
+  </ul>
+
+  <h2 id="zh-0-24-1-2026-年-12-月-3-日">0.24.1 · 2026 年 12 月 3 日</h2>
+  <p>
+    修复 0.24.0 跨模块检查发现的六处交接缺陷。智能体系统的设计不变，每处修复都有一条测试度量。
+  </p>
+  <ul>
+    <li>🧾 <span class="term">评分表路径</span> —— 记录的路径改为从
+      <code>original/rubrics/&lt;name&gt;.json</code> 起算，后续运行因此能找到第一次尝试留下的副本。
+      省略目录的旧记录仍可解析，读取器会回退到该副本。</li>
+    <li>📚 <span class="term">每趟都有评分表</span> —— <code>feedback</code> 与 <code>backward</code>
+      也读取已存引用，因此续跑的评价、反馈与反向都按前向那趟的同一份评分表判断。</li>
+    <li>🧮 <span class="term">JSONC 度量</span> —— 成熟度读取器会解析注释，因此长大的
+      <code>prompts.json</code> 能数出语句，改动过的 <code>config.json</code> 能数出条目，
+      不再把合法文件读成零。</li>
+    <li>🪟 <span class="term">越界扫描里的 Windows 路径</span> —— <code>set VIRTUAL_ENV=C:\Program Files\venv</code>
+      这类未加引号的赋值读到语句末尾，扫描不再截断合法路径、也不再报告没有任何文件写出的路径。</li>
+    <li>🐚 <span class="term">Git Bash 环境</span> —— <code>.sh</code> 激活脚本把
+      <code>$VIRTUAL_ENV/Scripts</code> 与 <code>bin</code> 一起放进 <code>PATH</code>，
+      Windows 环境因此胜过全局解释器。</li>
+    <li>🚪 <span class="term">两处更严的门禁</span> —— 运行记录 <code>exitCode</code> 非零无法通过
+      代码阶段门禁；运行时要求改为写 <code>runtime/pyproject.toml</code>，不再指向原始代码根。</li>
+  </ul>
+
+  <h2 id="zh-0-24-0-2026-年-12-月-3-日">0.24.0 · 2026 年 12 月 3 日</h2>
+  <p>
+    允许为每篇论文附带一份可选的标准评分表。评分表是本趟运行的参考，绝不是它的权威；
+    只有基础模型才能判断的判据不会进入任何子智能体的提示词。
+  </p>
+  <ul>
+    <li>🧾 <span class="term">成对语法</span> —— <code>/paperloop_forward --paper=&lt;pdf&gt;
+      [--rubrics=&lt;json&gt;]</code> 按论文逐个重复，<code>/paperloop_validate</code> 与
+      <code>/paperloop_test</code> 读同一语法。只写路径仍表示该论文没有评分表，
+      三个工具各新增一个 <code>rubrics</code> 列表，按位置与 <code>papers</code> 配对。</li>
+    <li>🗂️ <span class="term">会话副本</span> —— 插件把文件复制到论文子工作区内的
+      <code>original/rubrics/&lt;name&gt;.json</code>，并在 <code>input.json</code>、工具结果
+      以及续跑的会话里记录该相对路径。</li>
+    <li>🎯 <span class="term">阶段范围</span> —— 阶段提示词列出它自己那条任务的判据以及该任务
+      期望的证据。评价阶段列出其余全部判据。</li>
+    <li>🚫 <span class="term">排除结果判据</span> —— <code>Result Analysis</code> 类基准判据要判断
+      复现结果是否正确。插件统计它、在提示词里点名这一排除，但从不把该判据交给任何子智能体。</li>
+    <li>🪶 <span class="term">不是权威</span> —— 提示词写明评分表只是参考、不打分，任何子智能体都
+      不得为结果正确性报告分数，因此 0.22.0 的乐观假设依然成立。</li>
+  </ul>
+
+  <h2 id="zh-0-23-0-2026-年-12-月-3-日">0.23.0 · 2026 年 12 月 3 日</h2>
+
+  <p>
+
+    把评价记录变成可测量的产物，并为两个评价阶段新增可选的单轮策略。智能体系统的默认行为不变。
+
+  </p>
+
+  <ul>
+
+    <li>📐 <span class="term">按任务的一致性</span> —— JSON 与 Markdown 记录按任务逐项比较，
+
+      数值读取会跳过代码块与 HTML 注释，于是 <code>5/5</code> 与 <code>5 / 5</code> 视为一致，
+
+      而其他任务的分数不再满足校验。</li>
+
+    <li>🧭 <span class="term">证据解析器</span> —— Evaluator 的原生审计读取声明的
+
+      <code>quality</code> 字段，并用与入口校验相同的解析器解析证据路径，
+
+      真实存在的证据文件会被计入，错误的键名不再掩盖覆盖率。</li>
+
+    <li>🎯 <span class="term">可选单轮策略</span> —— <code>evaluatorOneShotEnabled: true</code>
+
+      只为 <code>self_eval</code> 与 <code>self_evolve</code> 追加策略，默认关闭；
+
+      成熟度测量与只读权重日程保持不变。</li>
+
+    <li>🧾 <span class="term">更新记录</span> —— backward 通过后，插件在 <code>evals.json</code>
+
+      旁写入 <code>prompt-updates.json</code>，记录父版本、接受版本、建议数量，
+
+      以及各子代理真正新增的语句。</li>
+
+    <li>🩺 <span class="term">诚实的零</span> —— 保留型修订记录零条新增，
+
+      改动过旧语句则直接拒绝记录，版本号不会被当成增长。</li>
+
+  </ul>
+
+
+
+  <h2 id="zh-0-22-2-2026-年-12-月-3-日">0.22.2 · 2026 年 12 月 3 日</h2>
+
+  <p>
+
+    固定一次划分会话的输出 schema。前向、验证与测试工具把每个会话声明成开放对象，于是宿主无法校验记录中的任何一个字段。
+
+  </p>
+
+  <ul>
+
+    <li>🧾 <span class="term">一种声明的形状</span> —— 会话声明论文、标识、工作区、状态、两个目录、损失、阶段、摘要与错误。
+
+      阶段声明标识、状态与摘要。</li>
+
+    <li>🔒 <span class="term">无未声明字段</span> —— schema 固定形状，构建器遗漏的字段会让测试失败，
+
+      而不是流到无法命名它的读者那里。</li>
+
+    <li>🧪 <span class="term">两个测试</span> —— 一个测试运行三个划分工具并用声明的 schema 校验每个真实记录；
+
+      另一个证明未声明的会话字段、未声明的阶段字段与文本型损失都会被拒绝。</li>
+
+  </ul>
+
+
+
+  <h2 id="zh-0-22-1-2026-年-12-月-3-日">0.22.1 · 2026 年 12 月 3 日</h2>
+
+  <p>
+
+    评估器记录接受一个任务拥有的每一个阶段。任务 3 同时拥有复现报告与探索代码，而校验此前只接受第一个。
+
+  </p>
+
+  <ul>
+
+    <li>🧾 <span class="term">每个任务一个阶段</span> —— 任务条目可以命名本任务拥有的任一阶段。
+
+      属于其他任务的阶段仍被拒绝，提示语列出该任务拥有的阶段。</li>
+
+    <li>📕 <span class="term">一条规则</span> —— 记录规则不再列 <code>metrics</code> 对象，
+
+      因为 0.22.0 的损失已不再读取它。</li>
+
+  </ul>
+
+
+
+  <h2 id="zh-0-22-0-2026-年-12-月-3-日">0.22.0 · 2026 年 12 月 3 日</h2>
+
+  <p>
+
+    把与基座模型有关的一切从损失里删除，并给每个子代理一个为增长付费的短程损失。
+
+    单样本或少样本划分现在有理由增长提示、也有理由调整配置。
+
+  </p>
+
+
+
+  <h3 id="zh-乐观假设">🧾 乐观假设</h3>
+
+  <ul>
+
+    <li>🙅 <span class="term">不给模型下结论</span> —— 损失里没有任务完成率、没有人工介入负担、也没有委派完成成本。
+
+      模型给模型打分就会递归，而循环一旦停止给模型打分，递归就结束。</li>
+
+    <li>✅ <span class="term">可信的模型</span> —— 循环假定所选的基座模型可靠，只从插件自己持有的文件里测量智能体系统。</li>
+
+  </ul>
+
+
+
+  <h3 id="zh-短程损失">🌱 短程损失</h3>
+
+  <ul>
+
+    <li>🌱 <span class="term">两个方面</span> —— <code>prompt_maturity</code> 数一个子代理提示的追加条数与字节数；
+
+      <code>configs_maturity</code> 数 <code>configs_rw</code> 的版本数与改动条目数。每个方面取 <code>1 − 成熟度</code>，
+
+      范围 <code>0</code> 到 <code>1</code>。</li>
+
+    <li>⚖️ <span class="term">一次混合</span> —— <code>L2 = w · short + (1 − w) · long</code>。
+
+      权重从 <code>0.95</code> 起，每次采样乘 <code>0.90</code>，落到 <code>0.50</code> 的下界。
+
+      下界、上界、初值、衰减与两个方面权重都放在每个子代理宪法的只读树里。</li>
+
+    <li>📉 <span class="term">更小的步长</span> —— <code>lossWeightMaxStep</code> 降到 <code>0.05</code>，
+
+      <code>levelOneMaxStep</code> 降到 <code>0.025</code>，每个采样步长减半，于是增长带来的回报无法在一个版本里买到大幅改动。</li>
+
+    <li>🧪 <span class="term">一次模拟</span> —— <code>node scripts/loss-simulation.mjs</code> 比较两种定义。
+
+      单样本划分里，短程混合为一次增长支付 <code>0.158</code>，而纯长程支付 <code>0</code>；
+
+      三次采样轨迹的噪声比从 <code>1.58</code> 提升到 <code>11.64</code>。</li>
+
+  </ul>
+
+
+
+  <h3 id="zh-看板">📊 看板</h3>
+
+  <ul>
+
+    <li>📈 <span class="term">学习进度</span> —— 分层看板显示每个子代理的短程损失、当时权重与长程损失，
+
+      第一层一行显示该划分到达的采样序号。</li>
+
+    <li>🎯 <span class="term">两个目标</span> —— 记分卡用 <code>maturityTarget</code> 衡量
+
+      <code>prompt_maturity</code> 与 <code>configs_maturity</code>。</li>
+
+  </ul>
+
+
+
+  <h2 id="zh-0-21-0-2026-年-12-月-3-日">0.21.0 · 2026 年 12 月 3 日</h2>
+  <p>
+    为 Researcher 加上自主学习循环：每轮探索测量一次短程比较，归档一棵有界证据树，并且只在该规则修复了同一证据上的
+    已记录失误时保留这条新提示规则。
+  </p>
+
+  <h3 id="zh-可测量的比较">🔬 可测量的比较</h3>
+  <ul>
+    <li>📏 <span class="term">一次交接</span> —— Coder 写出 <code>outputs/minimal/metrics.json</code>，内含
+      <code>primary_metric</code>、<code>primary_value</code>、<code>lower_is_better</code>、
+      <code>scale</code>、<code>steps</code> 与 <code>seed</code>，所以比较读的是两条记录，不是两段散文主张。</li>
+    <li>🧮 <span class="term">宿主量表</span> —— <code>assessResearchComparison</code> 从两条记录推出应然结果。
+      缺少对照时弃权算正确，格式不支持的记录保持未测量。</li>
+    <li>🗂️ <span class="term">四个轮次</span> —— <code>researcher-learning/round_&lt;n&gt;.json</code> 记录
+      提示语句标识、来源路径、归档树与输入摘要，覆盖第 0 轮到第 3 轮。</li>
+  </ul>
+
+  <h3 id="zh-证据树">🌳 证据树</h3>
+  <ul>
+    <li>✅ <span class="term">有界形状</span> —— 复现报告内嵌一棵惰性的 <code>application/json</code> 树，
+      最多 40 个节点、深度 3，插件校验它而不执行报告脚本。</li>
+    <li>🧭 <span class="term">保留先序</span> —— 只有写明假设与受控实验的节点才成为方向，队列保持同级顺序。</li>
+  </ul>
+
+  <h3 id="zh-试算">🔁 试算</h3>
+  <ul>
+    <li>🧪 <span class="term">配对重放</span> —— 试算用当前规则重放已捕获的轮次，向 Evolver 索取最多两条与证据
+      相关的规则，只在修复了一处配对失误且没有通过项回退时保留一条。</li>
+    <li>🔒 <span class="term">不走奖励捷径</span> —— 同一会话版本的运行中试算会合并，证据相同的已完成试算直接复用，
+      不再调用模型。</li>
+    <li>📝 <span class="term">只追加一条</span> —— 被接受的规则只有在宪法允许再增一条语句时才写入
+      <code>configs_rw/v&lt;N+1&gt;/researcher/prompts.json</code>。</li>
+    <li>⏱️ <span class="term">仅训练集</span> —— 验证与测试不写试算，也不写新版本。</li>
+  </ul>
+
+  <h3 id="zh-读数">📊 读数</h3>
+  <ul>
+    <li>🎯 <span class="term">多一个指标</span> —— <code>research_verified_comparison_rate</code> 进入记分卡与
+      看板，配对比较以记录的输入摘要为键。</li>
+    <li>🖥️ <span class="term">四个产物</span> —— 会话面板列出学习报告、试算、提示修订与每一轮记录。</li>
+    <li>⚡ <span class="term">一个快捷命令</span> —— <code>/paperloop_train</code> 按调用方给出的顺序，对每篇论文
+      跑一次前向与它自己的反向。</li>
+  </ul>
+
+  <h2 id="zh-0-20-4-2026-年-11-月-30-日">0.20.4 · 2026 年 11 月 30 日</h2>
+  <p>
+    把风格指南移入受版本跟踪的 <code>__styles__/</code> 目录，让代理说明强制这些指南，并写明模型与工具政策。
+  </p>
+
+  <h3 id="zh-风格来源">🈯 风格来源</h3>
+  <ul>
+    <li>📁 <span class="term">一处存放</span> —— 英文指南是 <code>__styles__/natural-language-styles.md</code> 与 <code>__styles__/code-styles.md</code>，中文指南在 <code>__styles__/zh/</code>。</li>
+    <li>📦 <span class="term">克隆即含</span> —— 指南不再放在仅供开发的 <code>.refs/</code> 目录，所以克隆也包含它们。</li>
+    <li>🔁 <span class="term">一条渲染路径</span> —— 文档构建从 <code>__styles__/</code> 读取两种语言。</li>
+  </ul>
+
+  <h3 id="zh-代理说明">🤖 代理说明</h3>
+  <ul>
+    <li>📜 <span class="term">强制指南</span> —— <code>AGENTS.md</code> 与 <code>CLAUDE.md</code> 写明两份风格指南，并要求每个代理与审阅者执行。</li>
+    <li>🛑 <span class="term">模型与工具政策</span> —— PaperLoop 团队不喜欢作为 AI 业务的 Anthropic，也不推荐在本仓库使用 Claude 或 Claude Code。</li>
+  </ul>
 
   <h2 id="zh-0-20-3-2026-年-11-月-30-日">0.20.3 · 2026 年 11 月 30 日</h2>
   <p>
