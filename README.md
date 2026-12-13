@@ -38,7 +38,9 @@ Read the full documentation at https://github.com/liu-yucheng/aiaa5032-paperloop
 
 ## Requirements
 
-- DeepSeek Harness 0.2.0 or later.
+- DeepSeek Harness v0.2.2-rc5.
+  This release is tested on that version only.
+  Version v0.3.0-rc1 might work, and this project does not guarantee it.
 - Node.js 22.19 or later, or Node.js 24 or later.
 - `uv` for Python environments and dependencies.
 - The native toolchain that the reproduced paper needs: a C, C++, or Fortran compiler, or
@@ -50,6 +52,10 @@ Read the full documentation at https://github.com/liu-yucheng/aiaa5032-paperloop
 - Git when the paper links a code repository.
 
 ## Install
+
+Every install step and every test step in this document ran on DeepSeek Harness v0.2.2-rc5.
+Version v0.3.0-rc1 might work, and this project does not guarantee it.
+Run the test section before you rely on a pass.
 
 ```bash
 npm install
@@ -67,12 +73,12 @@ The bundle patch adds this row:
 
 ## Use
 
-The plugin adds ten tools and nine commands.
+The plugin adds thirteen tools and twelve commands.
 The main command is `/paperloop` with the `train`, `forward`, `validate`, `test`, `feedback`,
 `backward`, `help`, or `clear` action.
 The shortcuts are `/paperloop_train`, `/paperloop_forward`, `/paperloop_validate`,
-`/paperloop_test`, `/paperloop_feedback`, `/paperloop_backward`, `/paperloop_help`, and
-`/paperloop_clear_appdata`.
+`/paperloop_test`, `/paperloop_feedback`, `/paperloop_backward`, `/paperloop_help`,
+`/paperloop_clear_appdata`, `/paperloop_import_appdata`, and `/paperloop_export_appdata`.
 
 - `/paperloop_train <pdf> [...]` runs the forward pass and its own backward pass for each paper,
   in the order that the caller supplies.
@@ -87,6 +93,10 @@ The shortcuts are `/paperloop_train`, `/paperloop_forward`, `/paperloop_validate
 - `/paperloop_help [--topics <topics>]` prints the usage line of every command and the live state.
   With `--topics` a subagent writes a detailed page for those topics, and the plugin caches the
   page in `<app_data>/help/`.
+- `/paperloop_import_appdata <app-data.zip|app-data-directory>` checks the source, then replaces
+  the app data with it. A source that is not valid or not compatible changes nothing.
+- `/paperloop_export_appdata` writes one ZIP file to
+  `<workspace>/<timestamp>_paperloop-app-data.zip` and prints the path.
 - `/paperloop_clear_appdata [--yes]` deletes the app data and restores the packaged seed.
   The seed holds `evals/{pending,applied,validated,tested}/`, the same four names below
   `evolutions/`, and `help/`, `history/`, and `sessions/`, each with one `__placeholder__` file, so
@@ -103,11 +113,11 @@ correct, which the agentic system cannot verify, so the plugin excludes it from 
 The three tools accept a `rubrics` list that pairs with `papers` by position.
 A bare paper path still means a paper without a rubric.
 
-The ten tools cover the nine commands, and three of the ten have no command:
+The thirteen tools cover the twelve commands:
 `paperloop_forward`, `paperloop_validate`, `paperloop_test`, `paperloop_feedback`,
-`paperloop_backward`, `paperloop_help`, `paperloop_clear_appdata`, `paperloop_status`,
-`paperloop_audit`, and `paperloop_config`.
-The last three have no command.
+`paperloop_backward`, `paperloop_resume`, `paperloop_help`, `paperloop_clear_appdata`,
+`paperloop_import_appdata`, and `paperloop_export_appdata`.
+Three tools have no command: `paperloop_status`, `paperloop_audit`, and `paperloop_config`.
 
 ## Chat and user interface
 

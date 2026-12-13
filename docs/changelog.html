@@ -31,8 +31,77 @@
       <h1>🗓️ <span lang="en">Changelogs</span><span lang="zh">更新日志</span></h1>
 <section lang="en">
   <p class="lede">
-    🗓️ One entry per version. The dates follow the Git tags. The current release is <span class="tag tag--ok">0.25.0</span>.
+    🗓️ One entry per version. The dates follow the Git tags. The current release is <span class="tag tag--ok">0.26.2</span>.
   </p>
+
+  <h2 id="0-26-2-13-december-2026">0.26.2 · 13 December 2026</h2>
+  <p>
+    Restores the plugin load. The export command declared an empty input hint, and the harness
+    refuses that declaration, so the whole plugin failed to register. A command that takes no
+    argument now declares no input at all.
+  </p>
+  <ul>
+    <li>🩹 <span class="term">The defect</span> — <code>paperloop_export_appdata</code> carried
+      <code>input: { hint: "" }</code>. The harness answered
+      <code>command "paperloop_export_appdata" input hint must not be empty</code> and stopped the
+      load.</li>
+    <li>✅ <span class="term">The fix</span> — the command declares no <code>input</code> field. The
+      harness reads an absent field as a command with no argument.</li>
+    <li>🧪 <span class="term">The guard</span> — one test reads every registered command and fails on
+      an empty hint or on a hint that is not a string.</li>
+    <li>🧰 <span class="term">Harness version</span> — stated in the README and in this site: tested
+      on <strong>v0.2.2-rc5</strong> only. Version <strong>v0.3.0-rc1</strong> might work, and this
+      project does not guarantee it.</li>
+    <li>📏 <span class="term">Surface count</span> — the README states twelve commands and thirteen
+      tools, and it lists <code>paperloop_resume</code> with the tools that carry a command.</li>
+  </ul>
+
+  <h2 id="0-26-1-13-december-2026">0.26.1 · 13 December 2026</h2>
+  <p>
+    States how one DeepSeek Harness session installs this plugin and how the same session proves the
+    installation. A reader no longer has to guess the tool call, the approval, or the field that
+    decides whether the change is live.
+  </p>
+  <ul>
+    <li>📦 <span class="term">One tool call</span> — the install section names
+      <code>plugin_manager</code> with <code>action: install_bundle</code> and the absolute package
+      directory as <code>target</code>, and it names <strong>Plugins</strong> &gt;
+      <strong>Add plugin</strong> as the by-hand path.</li>
+    <li>✅ <span class="term">One field</span> — <code>application: applied</code> means the change
+      is live, and any other value names a restart in <code>nextStep</code>.</li>
+    <li>🧪 <span class="term">Eleven steps</span> — the test section names each command of a first
+      check, in order, from <code>/paperloop_help</code> to
+      <code>/paperloop_backward</code>.</li>
+    <li>🔗 <span class="term">Link mount</span> — a rebuilt package takes effect after one restart
+      of DeepSeek Harness and one refresh of the page.</li>
+  </ul>
+
+  <h2 id="0-26-0-13-december-2026">0.26.0 · 13 December 2026</h2>
+  <p>
+    Moves one app-data tree between two machines. The app data holds the parameters, the two
+    ledgers, the session records, and the read-only configuration, so one archive carries the whole
+    learned state of a machine.
+  </p>
+  <ul>
+    <li>📦 <span class="term">Export</span> — <code>/paperloop_export_appdata</code> packages the
+      app-data directory into <code>&lt;workspace&gt;/&lt;timestamp&gt;_paperloop-app-data.zip</code>,
+      and it states the path in the chat. The archive leaves out the shared download cache, because
+      the next pass rebuilds it.</li>
+    <li>📥 <span class="term">Import</span> — <code>/paperloop_import_appdata
+      &lt;app-data.zip|app-data-directory&gt;</code> inspects the source first, and it applies the
+      source only when the source is valid and compatible PaperLoop app data. An invalid or
+      incompatible source changes no file, and the command states each defect.</li>
+    <li>🧾 <span class="term">Two checks</span> — the source must hold
+      <code>configs_ro/v&lt;N&gt;/{rsi.json,paperloop.json}</code>,
+      <code>configs_rw/v&lt;N&gt;/CHECKPOINT.json</code>, and the two ledger roots. The
+      configuration schema version must not exceed the version that this plugin reads.</li>
+    <li>🗜️ <span class="term">Own codec</span> — <code>src/archive.ts</code> reads and writes both
+      ZIP storage methods, and it refuses an encrypted entry, a ZIP64 entry, and an entry that
+      leaves the target directory. The plugin adds no dependency for the archive.</li>
+    <li>🧷 <span class="term">Staged apply</span> — the import writes the tree to a staging
+      directory, checks the staged tree, moves the current tree to a backup name, and then moves the
+      staged tree into place. A failed move restores the backup.</li>
+  </ul>
 
   <h2 id="0-25-0-12-december-2026">0.25.0 · 12 December 2026</h2>
   <p>
@@ -858,7 +927,42 @@
 </section>
 
 <section lang="zh">
-  <p class="lede">🗓️ 每个版本一条记录。日期取自 Git 标签。当前版本为 <span class="tag tag--ok">0.25.0</span>。</p>
+  <p class="lede">🗓️ 每个版本一条记录。日期取自 Git 标签。当前版本为 <span class="tag tag--ok">0.26.2</span>。</p>
+
+  <h2 id="zh-0-26-2-2026-年-12-月-13-日">0.26.2 · 2026 年 12 月 13 日</h2>
+  <p>
+    恢复插件的加载。导出命令声明了一个空的输入提示，harness 不接受该声明，于是整个插件注册失败。不带参数的命令现在完全不声明输入。
+  </p>
+  <ul>
+    <li>🩹 <span class="term">缺陷</span> —— <code>paperloop_export_appdata</code> 带有 <code>input: { hint: "" }</code>。harness 返回 <code>command "paperloop_export_appdata" input hint must not be empty</code>，并停止加载。</li>
+    <li>✅ <span class="term">修复</span> —— 该命令不再声明 <code>input</code> 字段。harness 把缺失的字段读作不带参数的命令。</li>
+    <li>🧪 <span class="term">防护</span> —— 一条测试读取每个已注册命令，遇到空提示或非字符串提示即失败。</li>
+    <li>🧰 <span class="term">Harness 版本</span> —— README 与本站点均写明：仅在 <strong>v0.2.2-rc5</strong> 上测试过。版本 <strong>v0.3.0-rc1</strong> 也许可用，本项目不作保证。</li>
+    <li>📏 <span class="term">接口计数</span> —— README 写明十二条命令与十三个工具，并把 <code>paperloop_resume</code> 列入带命令的工具。</li>
+  </ul>
+
+  <h2 id="zh-0-26-1-2026-年-12-月-13-日">0.26.1 · 2026 年 12 月 13 日</h2>
+  <p>
+    写明一个 DeepSeek Harness 会话如何安装本插件，以及同一会话如何验证安装。读者不必再猜工具调用、审批，或判断改动是否生效的字段。
+  </p>
+  <ul>
+    <li>📦 <span class="term">一次工具调用</span> —— 安装一节写明 <code>plugin_manager</code> 配 <code>action: install_bundle</code>，以包的绝对目录为 <code>target</code>；手动路径为 <strong>Plugins</strong> &gt; <strong>Add plugin</strong>。</li>
+    <li>✅ <span class="term">一个字段</span> —— <code>application: applied</code> 表示改动已生效；其他取值在 <code>nextStep</code> 中写明所需的重启。</li>
+    <li>🧪 <span class="term">十一个步骤</span> —— 测试一节按顺序列出首次检查的每个命令，从 <code>/paperloop_help</code> 到 <code>/paperloop_backward</code>。</li>
+    <li>🔗 <span class="term">链接挂载</span> —— 重新构建的包在重启一次 DeepSeek Harness 并刷新一次页面后生效。</li>
+  </ul>
+
+  <h2 id="zh-0-26-0-2026-年-12-月-13-日">0.26.0 · 2026 年 12 月 13 日</h2>
+  <p>
+    让一棵应用数据树在两台机器之间搬移。应用数据包含参数、两本账、会话记录与只读配置，因此一个归档即可携带一台机器的全部已学状态。
+  </p>
+  <ul>
+    <li>📦 <span class="term">导出</span> —— <code>/paperloop_export_appdata</code> 把应用数据目录打包为 <code>&lt;workspace&gt;/&lt;timestamp&gt;_paperloop-app-data.zip</code>，并在对话中给该路径。归档不含共享下载缓存，因为下一趟会重建它。</li>
+    <li>📥 <span class="term">导入</span> —— <code>/paperloop_import_appdata &lt;app-data.zip|app-data-directory&gt;</code> 先检查来源，只有来源是有效且兼容的 PaperLoop 应用数据时才应用。来源无效或不兼容时不改动任何文件，命令会列出每一处缺陷。</li>
+    <li>🧾 <span class="term">两项检查</span> —— 来源必须含 <code>configs_ro/v&lt;N&gt;/{rsi.json,paperloop.json}</code>、<code>configs_rw/v&lt;N&gt;/CHECKPOINT.json</code> 与两棵账本根目录。配置模式版本不得高于本插件读取的版本。</li>
+    <li>🗜️ <span class="term">自带编解码</span> —— <code>src/archive.ts</code> 读写 ZIP 的两种存储方式，并拒绝加密条目、ZIP64 条目与逃出目标目录的条目。插件不为归档新增依赖。</li>
+    <li>🧷 <span class="term">分步应用</span> —— 导入先把树写入暂存目录并复查，再把当前树移到备份名，最后把暂存树移到正式位置。移动失败时恢复备份。</li>
+  </ul>
 
   <h2 id="zh-0-25-0-2026-年-12-月-12-日">0.25.0 · 2026 年 12 月 12 日</h2>
   <p>
